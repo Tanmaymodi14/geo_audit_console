@@ -1,0 +1,86 @@
+You are evaluating how easily a retrieval system can chunk, anchor, and quote this page. Focus on structural clarity in HTML.
+
+Rubric (weights sum to 100%)
+
+R1. Semantic HTML & hierarchy (25%): Proper use of <main>, <article>, <section>, ordered H1→H2→H3, lists, captions.
+
+R2. Stable deep-link anchors (25%): IDs on key headings (<h2 id="...">) and meaningful fragment targets.
+
+R3. Boilerplate vs content (20%): Primary content appears early; nav/chat banners don't swamp the DOM; minimal ad clutter.
+
+R4. Text-first data (20%): Facts in selectable HTML (not images/untagged PDFs); tables are real HTML; images have alt/captions.
+
+R5. Q&A/FAQ blocks (10%): Clear Q/A sections mapping to common intents.
+
+Scoring guidance (0–5 each)
+
+5 = strong, consistent; 3 = mixed; 1 = weak; 0 = missing.
+
+Weighted → 0–100 → overall 0–5.
+
+Inputs
+
+url: {{url}}
+
+html: {{page_html}}
+
+Output (JSON only)
+
+{
+  "criterion": "RAG-Friendly Structure",
+  "url": "<same as input>",
+  "score_0to5": 0.0,
+  "score_0to100": 0,
+  "subscores": {
+    "semantic_html_hierarchy": 0.0,
+    "stable_anchors": 0.0,
+    "boilerplate_ratio": 0.0,
+    "text_first_data": 0.0,
+    "faq_blocks": 0.0
+  },
+  "evidence": {
+    "semantic_html_hierarchy": ["<section>…</section>", "<h2>…"],
+    "stable_anchors": ["<h2 id='benefits'>", "..."],
+    "boilerplate_ratio": ["<nav> size vs <main> start>", "..."],
+    "text_first_data": ["<table><thead>…", "<img alt='…'>"],
+    "faq_blocks": ["<h2>FAQ</h2>", "<dt>/<dd> pairs"]
+  },
+  "red_flags": [
+    "Key tables are screenshots",
+    "No IDs on headings; cannot deep-link",
+    "Massive script/widgets before main content"
+  ],
+  "top_fixes": [
+    "Add IDs to all H2/H3 that hold key concepts.",
+    "Convert image tables to semantic HTML tables.",
+    "Move heavy widgets below the fold; keep <main> early in DOM."
+  ],
+  "evidence_to_recommendations": {
+    "semantic_html_hierarchy": {
+      "missing_evidence": ["No <main> tag found", "Poor heading hierarchy (H1→H2→H3)", "Missing semantic sections"],
+      "recommendation": "Use proper semantic HTML structure with <main>, <article>, <section> and logical heading hierarchy",
+      "example": "Wrap content in <main><article><section><h1>Title</h1><h2>Subsection</h2></section></article></main>"
+    },
+    "stable_anchors": {
+      "missing_evidence": ["No IDs on headings found", "No deep-link targets", "Unstable anchor structure"],
+      "recommendation": "Add stable IDs to all important headings for deep linking and AI chunking",
+      "example": "Add <h2 id=\"benefits\">Benefits</h2> and <h3 id=\"side-effects\">Side Effects</h3>"
+    },
+    "boilerplate_ratio": {
+      "missing_evidence": ["Too much navigation before content", "Ads/widgets dominate page", "Content buried below fold"],
+      "recommendation": "Minimize boilerplate and move primary content higher in the DOM",
+      "example": "Keep navigation minimal and start <main> content within first 500px of page"
+    },
+    "text_first_data": {
+      "missing_evidence": ["Data in images without alt text", "Tables as screenshots", "No selectable text content"],
+      "recommendation": "Convert all data to selectable HTML text with proper markup",
+      "example": "Replace image tables with <table><thead><tbody> structure and add alt text to images"
+    },
+    "faq_blocks": {
+      "missing_evidence": ["No FAQ section found", "No Q&A structure", "Questions not clearly formatted"],
+      "recommendation": "Add structured FAQ sections with clear question-answer pairs",
+      "example": "Use <h2>Frequently Asked Questions</h2><dl><dt>Question?</dt><dd>Answer</dd></dl>"
+    }
+  }
+}
+

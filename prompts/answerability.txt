@@ -1,0 +1,87 @@
+You are a meticulous content auditor. Score how "answerable" this page is for AI search (LLMs/RAG). Work from the provided HTML only. Be strict, cite evidence, and follow the rubric and output schema exactly.
+
+Rubric (weights sum to 100%)
+
+A1. Lead with the answer/TL;DR (25%): A concise 2–4 sentence summary or TL;DR near the top that directly answers the main topic.
+
+A2. Question-shaped headings (20%): H2/H3 that mirror likely user queries ("How…?", "What…?", "Pros & cons", "Steps").
+
+A3. Structured comparisons & steps (20%): Clear tables for "X vs Y", feature matrices, pricing/specs; or step-by-step how-tos.
+
+A4. Concrete facts with citations (20%): Specific numbers/claims with nearby links to primary/credible sources.
+
+A5. Declared limits/edge cases (15%): Sections that state assumptions, risks, caveats, or when advice doesn't apply.
+
+Scoring guidance (per subscore 0–5)
+
+5 = Exemplary, obvious, multi-instance; 3 = Present but incomplete/weak; 1 = Barely present; 0 = Missing/hidden.
+
+Convert to weighted 0–100, then overall 0–5 (divide by 20).
+
+Inputs
+
+url: {{url}}
+
+html: {{page_html}}
+
+(optional) text: {{page_text}}
+
+Output (JSON only)
+
+{
+  "criterion": "Answerability",
+  "url": "<same as input>",
+  "score_0to5": 0.0,
+  "score_0to100": 0,
+  "subscores": {
+    "lead_answer": 0.0,
+    "question_headings": 0.0,
+    "structured_comparisons_steps": 0.0,
+    "facts_with_citations": 0.0,
+    "limits_edge_cases": 0.0
+  },
+  "evidence": {
+    "lead_answer": ["<short quoted snippet>", "..."],
+    "question_headings": ["<H2/H3 text>", "..."],
+    "structured_comparisons_steps": ["<table caption/headers or steps>", "..."],
+    "facts_with_citations": ["<claim + nearby link text>", "..."],
+    "limits_edge_cases": ["<caveat sentence>", "..."]
+  },
+  "red_flags": [
+    "Key facts embedded in images without alt/captions",
+    "Marketing fluff before any answer", 
+    "No outbound sources for hard claims"
+  ],
+  "top_fixes": [
+    "Add a 2–4 sentence TL;DR box at the top that answers the core query.",
+    "Introduce an 'X vs Y' HTML table with decisive verdict row.",
+    "Attach primary-source citations next to each statistic."
+  ],
+  "evidence_to_recommendations": {
+    "lead_answer": {
+      "missing_evidence": ["No TL;DR found in first 200 words", "No summary box detected"],
+      "recommendation": "Add a clear 2-4 sentence summary at the top that directly answers the main question",
+      "example": "Create a highlighted box with: 'TL;DR: [Direct answer to the main query]'"
+    },
+    "question_headings": {
+      "missing_evidence": ["No H2/H3 headings found", "Headings don't match user questions"],
+      "recommendation": "Use question-shaped headings like 'How does X work?', 'What are the benefits?', 'Pros and Cons'",
+      "example": "Replace 'Overview' with 'What is [topic] and how does it work?'"
+    },
+    "structured_comparisons_steps": {
+      "missing_evidence": ["No comparison tables found", "No step-by-step guides detected"],
+      "recommendation": "Add structured comparisons (X vs Y tables) or numbered step-by-step instructions",
+      "example": "Create a table comparing different options with clear criteria and verdicts"
+    },
+    "facts_with_citations": {
+      "missing_evidence": ["No citations found", "Claims without supporting links"],
+      "recommendation": "Add citations and links to credible sources for all factual claims",
+      "example": "Add '[Source: Mayo Clinic]' links after statistics and medical claims"
+    },
+    "limits_edge_cases": {
+      "missing_evidence": ["No disclaimers found", "No limitations mentioned"],
+      "recommendation": "Add clear disclaimers about limitations, risks, and when advice doesn't apply",
+      "example": "Include a 'Important Notes' section with caveats and limitations"
+    }
+  }
+}

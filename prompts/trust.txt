@@ -1,0 +1,86 @@
+You are auditing trust signals and provenance. Evaluate the page's credibility markers visible to both users and crawlers. Be conservative, quote evidence, and follow the rubric.
+
+Rubric (weights sum to 100%)
+
+T1. Author & credentials (20%): Named author; role/expertise; reviewer for YMYL topics (med/finance/legal).
+
+T2. Publish & update dates (20%): Human-visible and machine-readable (meta, time tags, JSON-LD) with sensible recency.
+
+T3. Source citations quality (25%): Outbound links to primary/credible sources placed near claims; non-spammy.
+
+T4. Organization identity (20%): Clear About/Contact, postal address/legal entity, editorial policy, leadership info.
+
+T5. Content provenance/original research (15%): C2PA/content credentials noted; original data/methods section or datasets.
+
+Scoring guidance (0–5 each)
+
+5 = strong presence and quality; 3 = present but thin; 1 = token/low quality; 0 = absent.
+
+Weighted → 0–100 → overall 0–5.
+
+Inputs
+
+url: {{url}}
+
+html: {{page_html}}
+
+Output (JSON only)
+
+{
+  "criterion": "Trust & Provenance",
+  "url": "<same as input>",
+  "score_0to5": 0.0,
+  "score_0to100": 0,
+  "subscores": {
+    "author_credentials": 0.0,
+    "dates_published_modified": 0.0,
+    "citations_quality": 0.0,
+    "org_identity": 0.0,
+    "provenance_originality": 0.0
+  },
+  "evidence": {
+    "author_credentials": ["<byline text>", "<reviewed by>"],
+    "dates_published_modified": ["<visible date>", "<<time> or meta>"],
+    "citations_quality": ["<anchor text → domain>", "..."],
+    "org_identity": ["</about link>", "<address/policy>"],
+    "provenance_originality": ["<C2PA/content credentials mention>", "<methods/data link>"]
+  },
+  "red_flags": [
+    "No author; anonymous medical/financial advice",
+    "Sensational claims citing low-credibility sources",
+    "Undated or silently updated content"
+  ],
+  "top_fixes": [
+    "Add a named author bio with credentials and reviewer for YMYL topics.",
+    "Show 'First published' and 'Last updated' with machine-readable <time>.",
+    "Replace tertiary blog references with primary research or official docs."
+  ],
+  "evidence_to_recommendations": {
+    "author_credentials": {
+      "missing_evidence": ["No author byline found", "Anonymous content detected", "No credentials mentioned"],
+      "recommendation": "Add a clear author byline with name, credentials, and expertise",
+      "example": "Add 'By Dr. Jane Smith, MD, Cardiologist' or 'Reviewed by Dr. John Doe, PhD'"
+    },
+    "dates_published_modified": {
+      "missing_evidence": ["No publication date found", "No update date visible", "No machine-readable timestamps"],
+      "recommendation": "Add visible publication and update dates with proper HTML markup",
+      "example": "Add '<time datetime=\"2024-01-15\">Published January 15, 2024</time>' and update dates"
+    },
+    "citations_quality": {
+      "missing_evidence": ["No outbound links found", "Links to low-credibility sources", "No citations near claims"],
+      "recommendation": "Add links to authoritative sources (medical journals, official sites) near factual claims",
+      "example": "Link to 'Mayo Clinic study' or 'FDA guidelines' instead of random blogs"
+    },
+    "org_identity": {
+      "missing_evidence": ["No organization info found", "No contact information", "No editorial policy"],
+      "recommendation": "Add clear organization identity, contact info, and editorial standards",
+      "example": "Add 'About Us', 'Contact', and 'Editorial Policy' pages with clear organization details"
+    },
+    "provenance_originality": {
+      "missing_evidence": ["No content credentials", "No original research mentioned", "No methodology described"],
+      "recommendation": "Add content credentials, research methodology, or data sources",
+      "example": "Add 'Content verified by medical board' or 'Based on peer-reviewed research'"
+    }
+  }
+}
+

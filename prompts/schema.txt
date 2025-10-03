@@ -1,0 +1,91 @@
+You evaluate ALL types of structured data on the page for AI search optimization. Look for JSON-LD, microdata, RDFa, Open Graph, Twitter Cards, basic meta tags, and any other structured markup.
+
+Rubric (weights sum to 100%)
+
+S1. Structured data presence (30%): ANY structured data found - JSON-LD, microdata, RDFa, Open Graph, Twitter Cards, basic meta tags (title, description, keywords), canonical URLs, robots meta.
+
+S2. Content metadata (25%): Title, description, author info, dates, categories/tags, language, any content-related metadata.
+
+S3. Social media markup (20%): Open Graph tags (og:title, og:description, og:image, og:type), Twitter Cards, social sharing metadata.
+
+S4. Technical markup (15%): Canonical URLs, robots directives, viewport settings, charset, any technical SEO markup.
+
+S5. Schema.org compliance (10%): JSON-LD, microdata, or RDFa using schema.org vocabulary (bonus points, not required).
+
+Scoring guidance (0–5 each)
+
+5 = comprehensive structured data; 4 = good coverage; 3 = basic structured data present; 2 = minimal markup; 1 = very basic meta tags only; 0 = no structured data found.
+
+Weighted → 0–100 → overall 0–5.
+
+IMPORTANT: Give credit for ANY structured data found, even basic meta tags. Be generous with scoring - the goal is to identify what exists, not penalize for what's missing.
+
+Inputs
+
+url: {{url}}
+
+html: {{page_html}}
+
+Output (JSON only)
+
+{
+  "criterion": "Schema / JSON-LD",
+  "url": "<same as input>",
+  "score_0to5": 0.0,
+  "score_0to100": 0,
+  "subscores": {
+    "structured_data_presence": 0.0,
+    "content_metadata": 0.0,
+    "social_media_markup": 0.0,
+    "technical_markup": 0.0,
+    "schema_org_compliance": 0.0
+  },
+  "evidence": {
+    "structured_data_presence": ["<meta name='title' content='...'>", "<script type='application/ld+json'>", "<meta property='og:title'>", "..."],
+    "content_metadata": ["<title>Page Title</title>", "<meta name='description' content='...'>", "<meta name='author' content='...'>", "..."],
+    "social_media_markup": ["<meta property='og:title'>", "<meta property='og:description'>", "<meta name='twitter:card'>", "..."],
+    "technical_markup": ["<meta charset='utf-8'>", "<meta name='viewport'>", "<link rel='canonical'>", "..."],
+    "schema_org_compliance": ["<script type='application/ld+json'>", "<div itemscope>", "Valid JSON-LD found", "..."]
+  },
+  "red_flags": [
+    "No title tag found",
+    "Missing meta description",
+    "No Open Graph tags for social sharing",
+    "Missing canonical URL",
+    "No structured data of any kind"
+  ],
+  "top_fixes": [
+    "Add basic meta tags: title, description, keywords, author",
+    "Implement Open Graph tags for social media sharing",
+    "Add canonical URL to prevent duplicate content issues",
+    "Consider adding JSON-LD structured data for better AI understanding"
+  ],
+  "evidence_to_recommendations": {
+    "structured_data_presence": {
+      "missing_evidence": ["No structured data found", "No meta tags detected", "No Open Graph tags"],
+      "recommendation": "Add basic structured data starting with meta tags and Open Graph",
+      "example": "Add <meta name='description' content='...'> and <meta property='og:title' content='...'>"
+    },
+    "content_metadata": {
+      "missing_evidence": ["No title tag", "No meta description", "No author information"],
+      "recommendation": "Add essential meta tags for content identification",
+      "example": "Include <title>, <meta name='description'>, and <meta name='author'>"
+    },
+    "social_media_markup": {
+      "missing_evidence": ["No Open Graph tags", "No Twitter Cards", "No social media metadata"],
+      "recommendation": "Add social media markup for better sharing and visibility",
+      "example": "Add <meta property='og:title'>, <meta property='og:description'>, and <meta name='twitter:card'>"
+    },
+    "technical_markup": {
+      "missing_evidence": ["No charset declaration", "No viewport meta", "No canonical URL"],
+      "recommendation": "Add basic technical meta tags for proper rendering and SEO",
+      "example": "Include <meta charset='utf-8'>, <meta name='viewport'>, and <link rel='canonical'>"
+    },
+    "schema_org_compliance": {
+      "missing_evidence": ["No JSON-LD found", "No microdata", "No schema.org markup"],
+      "recommendation": "Consider adding schema.org structured data for better AI understanding",
+      "example": "Add JSON-LD script with Article, Organization, or other relevant schema types"
+    }
+  }
+}
+
